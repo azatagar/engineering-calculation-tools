@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Structural Engineering Tools</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f1f4f8;
+  color: #1c2938;
+}
+header {
+  background: #172b45;
+  color: white;
+  padding: 25px;
+  text-align: center;
+}
+header h1 { margin: 0 0 8px; }
+main {
+  max-width: 850px;
+  margin: 30px auto;
+  padding: 20px;
+}
+.panel {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 3px 15px #00000012;
+}
+label { display: block; margin-top: 18px; font-weight: bold; }
+input {
+  width: 100%;
+  padding: 12px;
+  margin-top: 7px;
+  border: 1px solid #ccd4df;
+  border-radius: 7px;
+  font-size: 16px;
+}
+button {
+  margin-top: 22px;
+  padding: 13px 22px;
+  background: #1769aa;
+  color: white;
+  border: 0;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 16px;
+}
+button:hover { background: #10538a; }
+.results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+  gap: 12px;
+  margin-top: 25px;
+}
+.result {
+  background: #edf4fa;
+  padding: 16px;
+  border-radius: 8px;
+}
+.result strong { display: block; margin-bottom: 8px; }
+.value { font-size: 18px; font-weight: bold; overflow-wrap: anywhere; }
+#error { color: #c62828; margin-top: 15px; }
+footer { text-align: center; padding: 25px; color: #667; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Structural Engineering Tools</h1>
+  <p>Azat Ağar Mühendislik | Open Source</p>
+</header>
+
+<main>
+  <section class="panel">
+    <h2>Rectangular Section Calculator</h2>
+    <p>Dikdörtgen kesit geometrik özellikleri hesaplama aracı.</p>
+
+    <label for="b">Kesit genişliği (b) - mm</label>
+    <input id="b" type="number" min="0.01" step="any" value="300">
+
+    <label for="h">Kesit yüksekliği (h) - mm</label>
+    <input id="h" type="number" min="0.01" step="any" value="500">
+
+    <button onclick="calculate()">Hesapla</button>
+    <p id="error" role="alert"></p>
+
+    <div class="results" aria-live="polite">
+      <div class="result">
+        <strong>Kesit alanı (A)</strong>
+        <div class="value" id="area">-</div>
+        <small>mm²</small>
+      </div>
+      <div class="result">
+        <strong>Atalet momenti (Ix)</strong>
+        <div class="value" id="ix">-</div>
+        <small>mm⁴</small>
+      </div>
+      <div class="result">
+        <strong>Atalet momenti (Iy)</strong>
+        <div class="value" id="iy">-</div>
+        <small>mm⁴</small>
+      </div>
+      <div class="result">
+        <strong>Kesit modülü (Wx)</strong>
+        <div class="value" id="wx">-</div>
+        <small>mm³</small>
+      </div>
+      <div class="result">
+        <strong>Kesit modülü (Wy)</strong>
+        <div class="value" id="wy">-</div>
+        <small>mm³</small>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Azat Ağar Mühendislik | Engineering Calculation Tools
+</footer>
+
+<script>
+function calculate() {
+  const b = Number(document.getElementById("b").value);
+  const h = Number(document.getElementById("h").value);
+  const error = document.getElementById("error");
+
+  if (!Number.isFinite(b) || !Number.isFinite(h) || b <= 0 || h <= 0) {
+    error.textContent = "Lütfen pozitif ve geçerli ölçüler girin.";
+    return;
+  }
+
+  error.textContent = "";
+
+  const A = b * h;
+  const Ix = b * Math.pow(h, 3) / 12;
+  const Iy = h * Math.pow(b, 3) / 12;
+  const Wx = b * Math.pow(h, 2) / 6;
+  const Wy = h * Math.pow(b, 2) / 6;
+
+  const format = value =>
+    value.toLocaleString("tr-TR", { maximumFractionDigits: 3 });
+
+  document.getElementById("area").textContent = format(A);
+  document.getElementById("ix").textContent = format(Ix);
+  document.getElementById("iy").textContent = format(Iy);
+  document.getElementById("wx").textContent = format(Wx);
+  document.getElementById("wy").textContent = format(Wy);
+}
+
+calculate();
+</script>
+
+</body>
+</html>
